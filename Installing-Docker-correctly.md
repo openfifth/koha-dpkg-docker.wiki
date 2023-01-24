@@ -18,6 +18,7 @@ curl -fsSL https://download.docker.com/linux/${LSB_ID}/gpg | gpg --dearmor | tee
 echo "deb [arch=${DPKG_ARCH} signed-by=/usr/share/keyrings/docker.gpg] https://download.docker.com/linux/${LSB_ID} ${LSB_CODENAME} stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
+## Installing Docker & docker-compose
 Once the key and list is added, you can install Docker:
 ```bash
 apt update
@@ -29,7 +30,8 @@ For bonus points, you can / should also install docker-compose:
 apt install docker-compose -y
 ```
 
-... and add the current user to the docker group:
+## Tidying up
+To wrap up, add the current user to the docker group:
 ```bash
 sudo usermod -aG docker my-user
 ```
