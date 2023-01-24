@@ -11,6 +11,8 @@ Within a CI environment, k.t.d and this Koha Debs Docker (aka k.d.d) should be c
 For usage, please see the [GitLab repo](../../) README.md file, or visit the [DockerHub page](https://hub.docker.com/r/ptfseurope/koha-debs)
 
 ## Index
+- [Cloning with git](Cloning with git)
+- [Installing Docker correctly](Installing Docker correctly)
 - [Using the k.d.d](Using the k.d.d)
 - [Building a Docker image from source](Building a Docker image from source)
 - [Using k.d.d with a CI solution](Using k.d.d with a CI solution)
