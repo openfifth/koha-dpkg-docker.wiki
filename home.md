@@ -8,7 +8,7 @@ Heavily adapted from the Koha Community's koha-dpkg Docker, this suite of tools 
 Within a CI environment, k.t.d and this Koha Debs Docker (aka k.d.d) should be chained to run sequentially. This is so that one can ensure good coverage of testing prior to building a package - one that may be defective in the absence of testing.
 
 ## Usage
-For usage, please see the [GitLab repo](../../) README.md file, or visit the [DockerHub page](https://hub.docker.com/r/ptfseurope/koha-debs)
+For usage, please see the [GitLab repo](../../../) README.md file, or visit the [DockerHub page](https://hub.docker.com/r/ptfseurope/koha-debs)
 
 ## Index
 - [Cloning with git](Cloning with git)
