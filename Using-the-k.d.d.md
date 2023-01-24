@@ -21,4 +21,4 @@ docker run \
 
 Remember to keep the Docker mountpoints (the directory after the colon) the same! When the process is complete, you should have a valid set of packages in the `kohadebs` directory.
 
-Congratulations!
+Congratulations! You now have some freshly-baked Koha debs.
