@@ -13,7 +13,7 @@ export DPKG_ARCH="$(dpkg --print-architecture)"
 export LSB_ID="$(bash -c 'lsb_release -is | tr [:upper:] [:lower:]')"
 export LSB_CODENAME="$(bash -c 'lsb_release -cs | tr [:upper:] [:lower:]')"
 
-mkdir -p /usr/share/keyrings
+sudo mkdir -p /usr/share/keyrings
 curl -fsSL https://download.docker.com/linux/${LSB_ID}/gpg | gpg --dearmor | sudo tee /usr/share/keyrings/docker.gpg >/dev/null
 echo "deb [arch=${DPKG_ARCH} signed-by=/usr/share/keyrings/docker.gpg] https://download.docker.com/linux/${LSB_ID} ${LSB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
