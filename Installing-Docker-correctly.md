@@ -14,20 +14,20 @@ export LSB_ID="$(bash -c 'lsb_release -is | tr [:upper:] [:lower:]')"
 export LSB_CODENAME="$(bash -c 'lsb_release -cs | tr [:upper:] [:lower:]')"
 
 mkdir -p /usr/share/keyrings
-curl -fsSL https://download.docker.com/linux/${LSB_ID}/gpg | gpg --dearmor | tee /usr/share/keyrings/docker.gpg >/dev/null
-echo "deb [arch=${DPKG_ARCH} signed-by=/usr/share/keyrings/docker.gpg] https://download.docker.com/linux/${LSB_ID} ${LSB_CODENAME} stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null
+curl -fsSL https://download.docker.com/linux/${LSB_ID}/gpg | gpg --dearmor | sudo tee /usr/share/keyrings/docker.gpg >/dev/null
+echo "deb [arch=${DPKG_ARCH} signed-by=/usr/share/keyrings/docker.gpg] https://download.docker.com/linux/${LSB_ID} ${LSB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
 
 ## Installing Docker & docker-compose
 Once the key and list is added, you can install Docker:
 ```bash
-apt update
-apt install docker-ce docker-ce-cli containerd.io docker-compose-plugin -y
+sudo apt update
+sudo apt install docker-ce docker-ce-cli containerd.io docker-compose-plugin -y
 ```
 
 For bonus points, you can / should also install docker-compose:
 ```bash
-apt install docker-compose -y
+sudo apt install docker-compose -y
 ```
 
 ## Tidying up
