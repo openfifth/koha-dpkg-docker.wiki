@@ -7,7 +7,7 @@ To build a Docker image, you'll be wise to clone this repository first. If you'r
 
 To clone a copy of this repository, run:
 ```bash
-git clone --depth=3 --branch=22.11 https://gitlab.com/ptfs-europe/koha-debs-docker.git ~/koha-debs-docker
+git clone --filter=blob:none --branch=22.11 https://gitlab.com/ptfs-europe/koha-debs-docker.git ~/koha-debs-docker
 ```
 
 Make sure you replace the branch with the correct suite you wish to build!
