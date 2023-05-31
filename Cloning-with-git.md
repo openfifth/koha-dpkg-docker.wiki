@@ -10,13 +10,13 @@ Now git is installed, we can begin to download source code repositories. As git 
 
 To clone Koha, you can try doing (for 22.11):
 ```bash
-git clone --depth=3 --branch=22.11.x https://gitlab.com/koha-community/Koha.git ./kohaclone
+git clone --filter=blob:none --branch=22.11.x https://gitlab.com/koha-community/Koha.git ./kohaclone
 ```
 
 To explain what we just did, let me break down the line above:
 - `git` is the executable, which we downloaded earlier with apt
 - `clone` tells git we want to download some source code from a remote location (i.e. over the web)
-- `--depth=3` tells git to download the latest version of the source code, plus the child and grandchild (i.e. the next two oldest versions)
+- `--filter=blob:none` tells git to download only the refs, not the actual data (this gets fetched on the fly)
 - `--branch=xxx` tells git we don't want the main code, but a 'branch' of it, which in this case, is the current stable Koha version
 - `https://gitlab.com/koha-community/Koha.git` is the remote source code location. In git, we call this the origin.
 - `./kohaclone` tells git to download the code into a folder, kohaclone. Depending on where you are currently cd'd to, this will be in the present working directory (pwd)
