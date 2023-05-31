@@ -15,7 +15,7 @@ docker run \
     --privileged \
     --volume=/home/koha/kohaclone:/kohaclone \
     --volume=/home/koha/kohadebs:/kohadebs \
-    ptfseurope/koha-debs:22.11
+    registry.gitlab.com/ptfs-europe/koha-dpkg-docker:master
 
 ```
 
