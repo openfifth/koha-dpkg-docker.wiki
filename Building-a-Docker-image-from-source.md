@@ -27,6 +27,11 @@ If you so wish, you can edit the `.env` file, making any tweaks you desire. Gene
 
 With this now in-situ, we can build the Docker image. The fundamental process is to `cd` into the Git directory, and run `./build.sh`. This script will walk through the whole process for you, based on the contents of the `.env` file. If you find anything not to your taste, chances are, tweaking the `.env` file is the solution. Give it a go, and remember, run as `sudo`!
 
+```bash
+cd ~/koha-dpkg-docker
+sudo ./build.sh
+```
+
 From here, you've got a few options. You could [push your image to DockerHub](https://docs.docker.com/engine/reference/commandline/push/), or [use the k.d.d](Using the k.d.d) with the image you've just built in lieu of the DockerHub image we provide. Your options are vast!
 
 In any event, good luck, and good hunting!
