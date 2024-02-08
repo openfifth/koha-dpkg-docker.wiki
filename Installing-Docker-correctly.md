@@ -25,11 +25,6 @@ sudo apt update
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 ```
 
-For bonus points, you can / should also install docker-compose:
-```bash
-sudo apt install docker-compose -y
-```
-
 ## Tidying up
 To wrap up, add the current user to the docker group:
 ```bash
