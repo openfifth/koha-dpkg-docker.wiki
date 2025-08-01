@@ -13,7 +13,7 @@ git clone --filter=blob:none --branch=22.11 https://gitlab.com/ptfs-europe/koha-
 Make sure you replace the branch with the correct suite you wish to build!
 
 ## Installing prerequisites
-Firstly, we are going to need Docker, installed correctly (as per my own preferences ;-)) - to do this, please follow the [Installing Docker correctly](Installing Docker correctly) article, making minor adjustments for your own preferences.
+Firstly, we are going to need Docker, installed correctly (as per my own preferences ;-)) - to do this, please follow the [Installing Docker correctly](Installing-Docker-correctly) article, making minor adjustments for your own preferences.
 
 Once Docker is installed, you'll next need to install Pbuilder. This is important for generating the initial base.tgz file, which is the Debian image within which the package gets built. To do this, please follow the [Installing Pbuilder correctly](Installing-Pbuilder-correctly) arcticle, making minor adjustments for your own preferences.
 
