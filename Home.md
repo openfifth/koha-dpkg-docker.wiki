@@ -11,7 +11,7 @@ This is designed to run within Jenkins or GitLab CI/CD, as a quick, easy, and re
 - [Using k.d.d with a CI solution](Using-k.d.d-with-a-CI-solution)
 
 ## Why was this created?
-Heavily adapted from the Koha Community's koha-dpkg Docker, this suite of tools & images has been created to assist PTFS Europe in beginning to manufacture its own tailored Koha packages. The goal is to make this process as simplistic and easy to maintain as possible. To that end, no testing is done prior to building these packages - that job should be left to the Koha testing docker (aka k.t.d), as that is what it is intended to do.
+Heavily adapted from the Koha Community's koha-dpkg Docker, this suite of tools & images has been created to assist Open Fifth in beginning to manufacture its own tailored Koha packages. The goal is to make this process as simplistic and easy to maintain as possible. To that end, no testing is done prior to building these packages - that job should be left to the Koha testing docker (aka k.t.d), as that is what it is intended to do.
 
 Within a CI environment, k.t.d and this Koha Debs Docker (aka k.d.d) should be chained to run sequentially. This is so that one can ensure good coverage of testing prior to building a package - one that may be defective in the absence of testing.
 
