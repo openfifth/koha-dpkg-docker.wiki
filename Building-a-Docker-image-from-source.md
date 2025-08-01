@@ -7,7 +7,7 @@ To build a Docker image, you'll be wise to clone this repository first. If you'r
 
 To clone a copy of this repository, run:
 ```bash
-git clone --filter=blob:none --branch=22.11 https://github.com/openfifthkoha-dpkg-docker.git ~/koha-dpkg-docker
+git clone --filter=blob:none --branch=22.11 https://github.com/openfifth/koha-dpkg-docker.git ~/koha-dpkg-docker
 ```
 
 Make sure you replace the branch with the correct suite you wish to build!
