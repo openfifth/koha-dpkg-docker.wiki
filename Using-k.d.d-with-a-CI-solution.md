@@ -1,12 +1,12 @@
-The Koha debs docker provides a streamlined solution for building Koha packages - which opens up the obvious opportunity for generating such packages in a CI pipeline. That's exactly what PTFS Europe is doing over on the [Koha Community Jenkins suite](https://jenkins.koha-community.org). The basic process is to seed a few environment variables, and then use a Perl script to run through the process. Let me explain in more detail!
+The Koha debs docker provides a streamlined solution for building Koha packages - which opens up the obvious opportunity for generating such packages in a CI pipeline. That's exactly what Open Fifth is doing over on the [Koha Community Jenkins suite](https://jenkins.koha-community.org). The basic process is to seed a few environment variables, and then use a Perl script to run through the process. Let me explain in more detail!
 
-**Please also note:** You will need a valid clone of Koha for this to work. By using a CI suite, I'm going to presume the source code is handled without human interaction. If you _do_ need to clone the source code, please take a read of [Cloning with git](Cloning%20with%20git) first.
+**Please also note:** You will need a valid clone of Koha for this to work. By using a CI suite, I'm going to presume the source code is handled without human interaction. If you _do_ need to clone the source code, please take a read of [Cloning with git](Cloning-with-git) first.
 
 ## Prerequisite: the k.t.d
 
 Before we get going, you're going to need to actually test your codebase. This can be done in a rather efficient manner using the Koha testing docker - the architecture of which I have intentionally kept this k.d.d analogous to.
 
-The k.t.d can be pulled from DockerHub, and a script is present to run it within a CI environment - maintained by the Koha Community. To get started, try out the following (assuming you are using Jenkins, [with docker-compose installed](Installing%20Docker%20correctly)):
+The k.t.d can be pulled from DockerHub, and a script is present to run it within a CI environment - maintained by the Koha Community. To get started, try out the following (assuming you are using Jenkins, [with docker-compose installed](Installing-Docker-correctly)):
 
 ```bash
 #!/bin/bash -x
@@ -42,7 +42,7 @@ export DEBS_OUT="${WORKSPACE}/kohadebs"
 export KDD_IMAGE="22.11"
 export KDD_BRANCH="22.11"
 ## build kdd
-wget -O build.pl https://gitlab.com/ptfs-europe/koha-debs-docker/-/raw/${KDD_BRANCH}/jenkins_config/build.pl
+wget -O build.pl https://github.com/openfifth/koha-debs-docker/-/raw/${KDD_BRANCH}/jenkins_config/build.pl
 /usr/bin/perl build.pl
 ```
 
