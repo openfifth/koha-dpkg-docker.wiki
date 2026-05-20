@@ -26,7 +26,7 @@ EOF
 Once the key and list is added, you can install Docker:
 ```bash
 sudo apt update
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
 ## Tidying up
