@@ -1,21 +1,25 @@
 There are a few different documented ways of installing Docker, however none (even the official way) factor in subtle differences in distributions. The way I tend to go for, and the way that is guaranteed to work with both k.t.d and k.d.d is as follows.
 
 ## Adding the apt list file
-The first step is to add the GPG key and apt lists. The best way to do this is with lsb_release:
+The first step is to add the GPG key and apt lists. The best way to do this is using the `asc` file Docker provide:
 ```bash
 sudo apt update
-sudo apt install ca-certificates curl gnupg lsb-release -y
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /usr/share/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /usr/share/keyrings/docker.asc
+sudo chmod a+r /usr/share/keyrings/docker.asc
 ```
 
-With lsb_release installed, we can automate the fetching and installing of the key with:
+With that done, we can add the `sources` file, which tells Debian where to get Docker from:
 ```bash
-export DPKG_ARCH="$(dpkg --print-architecture)"
-export LSB_ID="$(bash -c 'lsb_release -is | tr [:upper:] [:lower:]')"
-export LSB_CODENAME="$(bash -c 'lsb_release -cs | tr [:upper:] [:lower:]')"
-
-sudo mkdir -p /usr/share/keyrings
-curl -fsSL https://download.docker.com/linux/${LSB_ID}/gpg | gpg --dearmor | sudo tee /usr/share/keyrings/docker.gpg >/dev/null
-echo "deb [arch=${DPKG_ARCH} signed-by=/usr/share/keyrings/docker.gpg] https://download.docker.com/linux/${LSB_ID} ${LSB_CODENAME} stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /usr/share/keyrings/docker.asc
+EOF
 ```
 
 ## Installing Docker & docker-compose
