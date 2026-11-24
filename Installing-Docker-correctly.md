@@ -5,20 +5,20 @@ The first step is to add the GPG key and apt lists. The best way to do this is u
 ```bash
 sudo apt update
 sudo apt install -y ca-certificates curl
-sudo install -m 0755 -d /usr/share/keyrings
-sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /usr/share/keyrings/docker.asc
-sudo chmod a+r /usr/share/keyrings/docker.asc
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
 ```
 
 With that done, we can add the `sources` file, which tells Debian where to get Docker from:
 ```bash
 sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
 Types: deb
-URIs: https://download.docker.com/linux/debian
+URIs: https://download.docker.com/linux/$(. /etc/os-release && echo "$ID")
 Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
 Components: stable
 Architectures: $(dpkg --print-architecture)
-Signed-By: /usr/share/keyrings/docker.asc
+Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 ```
 
